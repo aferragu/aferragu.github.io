@@ -24,7 +24,7 @@ I like to use [jupyter notebooks](https://jupyter.org/) whenever possible for co
   <!-- Generate cards for each project -->
   {% if page.horizontal -%}
   <div class="container">
-    <div class="row row-cols-2">
+    <div class="row row-cols-1 row-cols-md-2">
     {%- for project in sorted_courses -%}
       {% include projects_horizontal.liquid %}
     {%- endfor %}
@@ -33,7 +33,7 @@ I like to use [jupyter notebooks](https://jupyter.org/) whenever possible for co
   {%- else -%}
   <div class="grid">
     {%- for project in sorted_courses -%}
-      {% include projects.html %}
+      {% include projects.liquid %}
     {%- endfor %}
   </div>
   {%- endif -%}
@@ -45,7 +45,7 @@ I like to use [jupyter notebooks](https://jupyter.org/) whenever possible for co
   <!-- Generate cards for each project -->
   {% if page.horizontal -%}
   <div class="container">
-    <div class="row row-cols-2">
+    <div class="row row-cols-1 row-cols-md-2">
     {%- for project in sorted_courses -%}
       {% include projects_horizontal.liquid %}
     {%- endfor %}
@@ -54,7 +54,7 @@ I like to use [jupyter notebooks](https://jupyter.org/) whenever possible for co
   {%- else -%}
   <div class="grid">
     {%- for project in sorted_courses -%}
-      {% include projects.html %}
+      {% include projects.liquid %}
     {%- endfor %}
   </div>
   {%- endif -%}
