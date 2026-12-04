@@ -48,9 +48,11 @@
   --global-hover-color: #0076df;
 }
 
-// Typography: Lato body, Oswald headings
+// Typography: Lato body, Oswald headings. v1 sets body text to weight 300;
+// keep the regular 400 the site had, which also makes "bolder" titles bold again.
 body {
   font-family: "Lato", sans-serif;
+  font-weight: 400;
 }
 
 h1,
@@ -93,6 +95,16 @@ h6 {
 // Publications: a little air around each entry, no underline on own name
 .bib.row {
   padding: 0.8em;
+}
+
+.publications ol.bibliography li .title {
+  font-weight: 700;
+}
+
+// v1's prebuilt .btn-sm utility shrinks these to ~10px; restore the old size
+.publications .links a.btn.btn-sm,
+.links a.btn.btn-sm {
+  font-size: 0.875rem;
 }
 
 .publications ol.bibliography li .author > em {
