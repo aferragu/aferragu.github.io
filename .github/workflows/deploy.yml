@@ -101,13 +101,13 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-      - name: Upload built site for review 📦
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v7
+      - name: Publish built site to the site-preview branch for review 📦
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          name: site-preview
-          path: _site
-          retention-days: 7
+          folder: _site
+          branch: site-preview
+          single-commit: true
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
