@@ -3,24 +3,110 @@
 ---
 @charset "utf-8";
 
-// Dimensions
-$max-content-width: {{ site.max_width }};
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
 
-@import
-  "variables",
-  "themes",
-  "layout",
-  "base",
-  "distill",
-  "cv",
-  "tabs",
-  "teachings",
-  "typograms",
-  "font-awesome/fontawesome",
-  "font-awesome/brands",
-  "font-awesome/solid",
-  "font-awesome/regular",
-  "tabler-icons/tabler-icons.scss",
-  "tabler-icons/tabler-icons-filled.scss",
-  "tabler-icons/tabler-icons-outline.scss"
-;
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{ site.max_width | default:  "930px" }}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/*******************************************************************************
+ * Site customizations (aferragu.github.io)
+ *
+ * Kept inline here rather than in _sass/ partials: with al_folio_core 1.0.15 the
+ * cache-bust digest for main.css reads this file but not the site's own _sass/,
+ * so edits to local partials would not re-version main.css (fixed in core 1.0.16).
+ ******************************************************************************/
+
+@import url("https://fonts.googleapis.com/css2?family=Lato&family=Oswald:wght@500&family=Roboto+Mono&display=swap");
+
+// Blue accent instead of the default purple (light mode)
+:root {
+  --global-theme-color: #0076df;
+  --global-hover-color: #0076df;
+}
+
+// Typography: Lato body, Oswald headings
+body {
+  font-family: "Lato", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Oswald", sans-serif;
+}
+
+// About page profile box
+.profile {
+  margin-left: 2rem;
+
+  .more-info {
+    font-family: "Roboto Mono", monospace;
+  }
+}
+
+// Social icons shown under the profile picture
+.social {
+  text-align: left;
+
+  .contact-icons {
+    font-size: 1.5rem;
+
+    a svg {
+      width: 1.5rem;
+      height: 1.5rem;
+
+      image {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+  }
+}
+
+// Publications: a little air around each entry, no underline on own name
+.bib.row {
+  padding: 0.8em;
+}
+
+.publications ol.bibliography li .author > em {
+  border-bottom: none;
+  color: var(--global-text-color);
+}
+
+// Project / teaching cards
+.projects .card {
+  img {
+    padding: 1em;
+  }
+
+  .card-title {
+    color: var(--global-text-color);
+  }
+}
